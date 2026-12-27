@@ -53,6 +53,7 @@ def accept(exe):
             if p.returncode!=expected:raise RuntimeError((args[0],p.returncode,expected,p.stderr[-2048:]))
         before=[hashlib.sha256(f.read_bytes()).digest() for f in (scan,stack)]
         run(["--gui-smoke"])
+        run(["--check-media"])
         run(["--check-slide-details",scan,stack])
         args=["--check-navigation",scan,stack,out]
         run(args)
